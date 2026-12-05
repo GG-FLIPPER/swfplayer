@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111312" />
+    <meta
+      name="description"
+      content="A clean, private-in-your-browser player for your favorite SWF files."
+    />
+    <title>SWF Player — Flash, brought back</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c8f169'/%3E%3Cpath d='M15 10v20l17-10z' fill='%23111312'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      window.RufflePlayer = window.RufflePlayer || {};
+      window.RufflePlayer.config = {
+        autoplay: "off",
+        allowScriptAccess: false,
+        allowNetworking: "all",
+        quality: "high",
+        letterbox: "fullscreen",
+        backgroundColor: "#111312",
+        contextMenu: true,
+        menu: true,
+      };
+    </script>
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="SWF Player home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5.5v13L19 12 8 5.5Z" /></svg>
+        </span>
+        <span class="brand-name">SWF<span>PLAYER</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="privacy-note"><span class="privacy-dot"></span> Files stay on your device</span>
+        <a class="github-link" href="https://github.com/GG-FLIPPER/swfplayer" target="_blank" rel="noreferrer" aria-label="View on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.23-1.65-1.23-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.91.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.11c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE GOOD OLD DAYS, ON DEMAND</div>
+        <h1>Flash, <span>brought back.</span></h1>
+        <p>Drop in an SWF and relive the games, animations, and little pieces of the web you thought were gone.</p>
+      </section>
+
+      <section class="player-card" aria-label="SWF player">
+        <div class="player-heading">
+          <div class="now-playing">
+            <span class="playing-indicator" id="playing-indicator"></span>
+            <div>
+              <p class="now-label">NOW PLAYING</p>
+              <p class="file-title" id="file-title">Nothing loaded yet</p>
+            </div>
+          </div>
+          <button class="icon-button open-button" id="open-button" type="button" aria-label="Open an SWF file" title="Open an SWF file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <span>Open file</span>
+          </button>
+          <input id="file-input" class="visually-hidden" type="file" accept=".swf,application/x-shockwave-flash" />
+        </div>
+
+        <div class="stage-wrap" id="stage-wrap">
+          <div class="stage" id="stage">
+            <div class="empty-state" id="empty-state">
+              <button class="drop-target" id="drop-target" type="button" aria-label="Choose an SWF file or drop it here">
+                <span class="upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" /></svg>
+                </span>
+                <span class="drop-title">Drop your SWF file here</span>
+                <span class="drop-subtitle">or <span>browse files</span> on your device</span>
+              </button>
+              <div class="supported-formats"><span class="format-icon">SWF</span> FLASH FILES <span class="format-divider">·</span> PLAYS LOCALLY</div>
+            </div>
+            <div id="ruffle-mount" class="ruffle-mount" aria-label="Flash content"></div>
+            <div class="stage-message" id="stage-message" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="control-bar" aria-label="Playback controls">
+          <div class="controls-left">
+            <button class="control-button primary-control" id="play-button" type="button" disabled aria-label="Play" title="Play (Space)">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z" /></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z" /></svg>
+            </button>
+            <button class="control-button" id="restart-button" type="button" disabled aria-label="Restart movie" title="Restart (R)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 .8 4.8M4.5 5.5V11h5.5" /></svg>
+            </button>
+            <span class="control-divider"></span>
+            <div class="volume-control">
+              <button class="control-button" id="mute-button" type="button" disabled aria-label="Mute" title="Mute (M)">
+                <svg class="volume-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-2a6 6 0 0 1 0 8m2.5-10.5a9.5 9.5 0 0 1 0 13" /></svg>
+                <svg class="volume-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12 1 5 5m0-5-5 5" /></svg>
+              </button>
+              <label class="visually-hidden" for="volume-slider">Volume</label>
+              <input id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.7" disabled />
+            </div>
+          </div>
+          <div class="controls-right">
+            <span class="stage-size" id="stage-size">—</span>
+            <button class="control-button fullscreen-button" id="fullscreen-button" type="button" disabled aria-label="Fullscreen" title="Fullscreen (F)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="player-footer">
+        <div class="file-facts" aria-live="polite">
+          <span><span class="fact-label">FORMAT</span><span class="fact-value" id="fact-format">—</span></span>
+          <span><span class="fact-label">FRAME RATE</span><span class="fact-value" id="fact-rate">—</span></span>
+          <span><span class="fact-label">FRAMES</span><span class="fact-value" id="fact-frames">—</span></span>
+        </div>
+        <span class="engine-note"><span class="engine-dot"></span> POWERED BY <a href="https://ruffle.rs/" target="_blank" rel="noreferrer">RUFFLE</a></span>
+      </div>
+
+      <section class="help-row" aria-label="Player tips">
+        <div class="help-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 13v.01M9.7 9a2.35 2.35 0 1 1 3.82 1.83c-.92.7-1.52 1.12-1.52 2.42" /></svg>
+        </div>
+        <p><strong>Made for the web we remember.</strong> Ruffle brings Flash content back to life right in your browser. Your files stay on your device.</p>
+        <span class="shortcut-hint"><kbd>SPACE</kbd> Play / pause <span>·</span> <kbd>F</kbd> Fullscreen</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>AN INTERNET TIME MACHINE, ONE FILE AT A TIME.</span>
+      <span>NO UPLOADS. NO TRACKING. JUST SWF.</span>
+    </footer>
+  </body>
+</html>
